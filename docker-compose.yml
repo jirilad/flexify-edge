@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  solax-reader:
+    build: .
+    container_name: solax-reader
+    restart: always
+    environment:
+      - SOLAX_HOST=${SOLAX_HOST}
+      - SOLAX_PORT=${SOLAX_PORT:-502}
+      - READ_PERIOD_MS=${READ_PERIOD_MS:-1000}
+    volumes:
+      - ./logs:/app/logs 
+
+  api:
+    build: .
+    environment:
+      - REDIS_URL=${REDIS_URL}
+    ports:
+      - "8000:8000"
+  
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379" 

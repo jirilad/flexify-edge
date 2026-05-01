@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Solax Reader",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "SOLAX_HOST": "192.168.1.101",
+                "SOLAX_PORT": "502",
+                "READ_PERIOD_MS": "1000"
+            }
+        }
+    ]
+} 

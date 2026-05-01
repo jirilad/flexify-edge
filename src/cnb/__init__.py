@@ -1,0 +1,1 @@
+# Prázdný inicializační soubor pro Python modul 
